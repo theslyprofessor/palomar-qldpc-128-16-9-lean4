@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 pure-kernel proof of the [[128, 16, 9]] weight-6 girth-6 CSS qLDPC code"
+  description: "Self-contained Lean 4.36.0 + Mathlib pure-kernel formalization (zero sorry, zero admit, zero native_decide, standard axioms [propext, Classical.choice, Quot.sound] only) certifying the official merged unitaryfoundation/qldpc-challenge PR #13820 pair-partition circulant permutation matrix (CPM) quasi-cyclic CSS qLDPC code [[128, 16, 9]] (uniform check weight w = 6, Tanner girth 6, kd^2/n = 10.125, rate 1/8). Proves exact CSS orthogonality H_X H_Z^T = 0 over GF(2) = ZMod 2, exact uniform check weight 6 for every X and Z check, exact Tanner girth >= 6 (zero 4-cycles), exact full GF(2)-rank 56 for both H_X and H_Z (certifying k = 128 - 56 - 56 = 16 logical qubits) via explicit right inverses, and exact minimum distances d_X = 9 and d_Z = 9 via Z_8 cyclic block-shift orbit reduction and 32 pure-kernel rfl-checked branch-and-bound refutation trees (32,928 X-side + 33,432 Z-side nodes) plus explicit weight-9 X- and Z-logical witnesses."
+  authors:
+    - "Nakul Tiruviluamala"
+  license: "MIT"
+  responsible_maintainers:
+    - "Nakul Tiruviluamala"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "cs.IT"
+    - "math.CO"
+  msc2020:
+    - "81P73"
+    - "94B05"
+    - "94B15"
+
+sources:
+  - title: "Original pure-kernel Lean 4 formalization of the [[128, 16, 9]] weight-6 girth-6 pair-partition-CPM CSS qLDPC code (unitaryfoundation/qldpc-challenge PR #13820)"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/palomar-qldpc-128-16-9-lean4"
+    type: "original-proof"
+    location: "Challenge.lean and Solution.lean"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: "Author ORCID 0009-0006-0839-4667. Official merged record at https://github.com/unitaryfoundation/qldpc-challenge/pull/13820. Pure-kernel Lean 4.36.0 proof with zero sorry, zero native_decide, and standard axioms only."
+  - title: "Unitary Foundation qLDPC Code Challenge: [[128, 16, 9]] weight-6 girth-6 pair-partition-CPM CSS code"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/unitaryfoundation/qldpc-challenge/pull/13820"
+    type: "web post"
+    location: "Merged pull request #13820"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: "Merged official qLDPC challenge record for the [[128, 16, 9]] weight-6 girth-6 CSS code."
+  - title: "Good Quantum Error-Correcting Codes Exist"
+    authors:
+      - "A. R. Calderbank"
+      - "P. W. Shor"
+    id: "Phys. Rev. A 54 (1996), 1098-1105"
+    type: "article"
+    location: "CSS code construction"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background source for the Calderbank-Shor-Steane (CSS) quantum error-correcting code construction from orthogonal binary parity-check matrices H_X H_Z^T = 0."
+
+status:
+  scope: "Proves the combined headline theorem QLDPC128_16_9.qldpc_128_16_9_parameters in Solution.lean without importing Challenge.lean, certifying CSS orthogonality, uniform check weight 6, Tanner girth >= 6 (zero 4-cycles), exact full GF(2)-rank 56 for both H_X and H_Z (k = 16), and exact minimum distances d_X = 9 and d_Z = 9 (lower bounds + explicit weight-9 witnesses), using only [propext, Classical.choice, Quot.sound] with zero sorry and zero native_decide."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "QLDPC128_16_9.qldpc_128_16_9_parameters"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+  notes: "Not independently peer-reviewed."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "AI agents assisted with pair-partition CPM code search, Lean 4 pure-kernel branch-and-bound refutation tree generation, tactic proof engineering, and Palomar repository packaging. The author (ORCID 0009-0006-0839-4667) directed the mathematical construction and proof architecture, reviewed all definitions, theorem statements, and citations, and verified the final Lean 4 kernel build and axiom audit."
